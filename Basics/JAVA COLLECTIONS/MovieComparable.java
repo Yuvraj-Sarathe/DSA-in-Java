@@ -4,6 +4,19 @@
 
 // This class implements Comparable to define its "natural" sorting order.
 // The natural order here is based on the release year.
+
+/*
+! The data class for the sorting demos: a Movie (title, year, rating) implementing Comparable<MovieComparable> so its NATURAL order is by release year.
+*/
+
+/*
+! Not a standalone exercise — it's consumed by ComparableVsComparatorDemo.java. compareTo returns `Integer.compare(this.year, other.year)`.
+*/
+
+//! Comparable = the class's own default order, baked in once, used automatically by any no-Comparator sort call.
+//! Integer.compare returns negative/zero/positive — the sign IS the ordering. Never use `a - b` on ints (overflow risk) or doubles (wrong for values near zero).
+//! Kept immutable (final fields) so it stays safe to sort and share.
+
 public class MovieComparable implements Comparable<MovieComparable> {
     private final String title;
     private final int year;

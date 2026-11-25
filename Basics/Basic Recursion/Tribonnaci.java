@@ -1,6 +1,15 @@
 //TODO: Compute the nth Tribonacci number with memoised recursion (commented iterative O(n)/O(1) alternative included) - LeetCode 1137
 // Time: O(n) - memoised (naive recursion would be O(3^n))
 // Space: O(n) - memo array + recursion stack (iterative alternative: O(1))
+// SOLVE: int tribonacci(int n)
+
+/*
+! The Tribonacci sequence T(n) is defined as T(0) = 0, T(1) = T(2) = 1, and T(n) = T(n-1) + T(n-2) + T(n-3) for n >= 3.
+*/
+
+/*
+! Given n, return the value of T(n). Example: T(4) = 4, T(25) = 1389537.
+*/
 
 public class Tribonnaci {
     //! Iterative
@@ -37,3 +46,7 @@ public class Tribonnaci {
         return memo[n];
     }
 }
+
+// TEST: n=0 -> 0
+// TEST: n=4 -> 4
+// TEST: n=25 -> 1389537

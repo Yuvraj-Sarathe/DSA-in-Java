@@ -3,6 +3,16 @@
 // Space: O(log n) - recursion stack
 
 //! Using recursion: O(log n)
+// SOLVE: double myPow(double x, int n)
+
+/*
+! Implement pow(x, n), which calculates x raised to the power n (x^n). n can be negative — then the result is the reciprocal.
+*/
+
+/*
+! Example: 2^10 = 1024; 2^-2 = 0.25; anything^0 = 1.
+*/
+
 class Pow {
     public double myPow(double x, int n) {
         // Cast to long to safely prevent overflow from Integer.MIN_VALUE (-2147483648)
@@ -31,3 +41,7 @@ class Pow {
         }
     }
 }
+
+// TEST: x=2.0, n=10 -> 1024
+// TEST: x=2.0, n=-2 -> 0.25
+// TEST: x=1.0, n=0 -> 1

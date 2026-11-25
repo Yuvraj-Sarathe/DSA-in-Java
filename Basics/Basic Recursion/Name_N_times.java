@@ -2,6 +2,18 @@
 // Time: O(n) - n recursive calls
 // Space: O(n) - recursion stack
 
+/*
+! Print a given name exactly n times, one per line, using recursion instead of a loop. Reads n from stdin.
+*/
+
+/*
+! Example: n = 3 prints the name on 3 lines.
+*/
+
+//! Countdown recursion: print the name, then recurse with n - 1.
+//! Base case n == 0 returns without printing — the recursion depth is the loop counter.
+//! O(n) time and stack.
+
 import java.util.*;
 public class Name_N_times {
 

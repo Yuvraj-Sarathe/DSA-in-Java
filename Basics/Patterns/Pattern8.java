@@ -2,6 +2,18 @@
 // Time: O(rows * cols) - nested loops print every cell
 // Space: O(1) - only loop counters
 
+/*
+! Print a diamond shape WITHOUT leading spaces: 2n rows (n = 5 gives 10), where the star count rises 1..n then falls back to 1 — and the very first row is empty (0 stars).
+*/
+
+/*
+! Expected output: an empty line, then `* `, `* * `, `* * * `, `* * * * `, `* * * * * `, then the mirror counts 4, 3, 2, 1.
+*/
+
+//! Clever single outer loop: row runs 0..2n-1, and stars-per-row = `row > n ? 2n - row : row` — a ternary that mirrors the second half back down without a second loop.
+//! Stars print with a trailing space (`"* "`) giving the airy look; no space management needed.
+//! Compare with Pattern10, which adds centering spaces to this same skeleton.
+
 public class Pattern8 {
 	public static void main(String[] args) {
 		int n=5;
@@ -16,3 +28,5 @@ public class Pattern8 {
 		}
 	}
 }
+
+// TEST:  -> \n* \n* * \n* * * \n* * * * \n* * * * * \n* * * * \n* * * \n* * \n*

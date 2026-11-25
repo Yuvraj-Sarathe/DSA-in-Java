@@ -4,6 +4,10 @@
 
 // GFG: https://www.geeksforgeeks.org/dsa/program-find-sum-first-n-natural-numbers/
 
+//! Functional: printSum(n) = n + printSum(n-1), base case 0 → the return value accumulates as the stack unwinds.
+//! Parameterised: printSumParam(n, sum) carries the running total DOWN the stack and prints it at the base case.
+//! Same O(n)/O(n) — the exercise is about the two recursion styles, not efficiency.
+
 import java.util.Scanner;
 public class Sum_till_N {
     public static int printSum(int n){

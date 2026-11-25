@@ -2,6 +2,14 @@
 // Time: O(1) enqueue/dequeue on LinkedList, O(log n) on PriorityQueue
 // Space: O(n) - queue contents
 
+/*
+! Reference demo of Queue semantics: a LinkedList-backed FIFO queue (offer/poll/peek) side by side with PriorityQueue, where poll() takes the SMALLEST element — heap order, not arrival order.
+*/
+
+/*
+! Covers the exception-throwing twins (add/remove/element), toArray, addAll/removeAll/retainAll, then builds an Integer and a String PriorityQueue and shows poll() ordering (alphabetical for strings — note the uppercase-vs-lowercase ordering in the output). Run as its own main.
+*/
+
 import java.util.Queue;
 import java.util.LinkedList;
 import java.util.PriorityQueue;
@@ -86,3 +94,5 @@ public class L03Queue {
 
     }
 }
+
+// TEST:  -> Queue: [12, 39, 52, 67]\nPoll: 12\nQueue: [39, 52, 67]\nPeek: 39\nSize: 3\nIsEmpty: false\nContains 39: true\nAfter add(88): [39, 52, 67, 88]\nRemove: 39\nAfter remove(): [52, 67, 88]\nElement: 52\nToArray length: 3\nAfter addAll: [52, 67, 88, 100, 200]\nAfter removeAll: [52, 67, 88]\nAfter retainAll: [52]\nClear Queue: []\nIsEmpty after clear: true\nPriority Queue: [39, 67, 52, 99]\nPriority Queue after Poll: [52, 67, 99]\nString Priority Queue: [Hina, Mikky, Prince, hina, Yuvraj]\nString Priority Queue: [Mikky, Yuvraj, Prince, hina]

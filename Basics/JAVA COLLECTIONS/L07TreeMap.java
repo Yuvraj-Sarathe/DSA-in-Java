@@ -2,6 +2,14 @@
 // Time: O(log n) per put/get
 // Space: O(n) - map entries
 
+/*
+! Reference demo of TreeMap — the Red-Black tree Map that keeps keys SORTED: put/get at O(log n), always-sorted iteration, and the NavigableMap extras: firstEntry/lastEntry, ceilingEntry/floorEntry (>= / <= a key), higherEntry/lowerEntry (strictly > / <), subMap range views, pollFirstEntry/pollLastEntry, and descendingMap.
+*/
+
+/*
+! Run as its own main; no null keys allowed, null values fine.
+*/
+
 import java.util.Map;
 import java.util.TreeMap;
 
@@ -66,3 +74,5 @@ public class L07TreeMap {
     }
 }
 
+
+// TEST:  -> TreeMap (sorted by keys): {Apple=1, Banana=2, Cherry=3, Date=4}\nValue for Apple: 1\nContains key 'Cherry': true\nContains value 4: true\nAfter removing Banana: {Apple=1, Cherry=3, Date=4}\nIterating through entries:\nApple => 1\nCherry => 3\nDate => 4\nKeys: [Apple, Cherry, Date]\nValues: [1, 3, 4]\nFirst entry: Apple=1\nLast entry: Date=4\nCeiling entry for 'C': Cherry=3\nFloor entry for 'C': Apple=1\nHigher entry for 'Cherry': Date=4\nLower entry for 'Cherry': Apple=1\n\nSubMap from Apple (inclusive) to Date (exclusive): {Apple=1, Cherry=3}\n\nPolling first entry: Apple=1\nMap after polling first: {Cherry=3, Date=4}\nPolling last entry: Date=4\nMap after polling last: {Cherry=3}\n\nOriginal map: {Cherry=3, Fig=5, Grape=6}\nDescending map view: {Grape=6, Fig=5, Cherry=3}

@@ -2,6 +2,18 @@
 // Time: O(1) access, O(n) for Arrays.sort/fill
 // Space: O(n) - array storage
 
+/*
+! Reference demo of raw arrays plus the java.util.Arrays utility class: declaration/initialization, element access, .length, both iteration styles, copies (copyOf padded/truncated, copyOfRange), Arrays.sort, and Arrays.binarySearch (which requires sorted input).
+*/
+
+/*
+! Run as its own main; every step prints. Note the classic gotcha the file demonstrates: an int[] printed without Arrays.toString() shows garbage instead of contents.
+*/
+
+//! copyOf scales the result up or down (padding with zeros or truncating); copyOfRange copies the [from, to) window.
+//! Arrays.sort mutates in place; binarySearch only makes sense AFTER sorting — the demo searches for 20 in the freshly sorted array.
+//! Arrays vs collections: O(1) random access and less memory, but fixed length — that trade-off is the point of the lesson.
+
 import java.util.Arrays;
 
 
@@ -63,3 +75,5 @@ public class L08ArrayCollections {
         System.out.println("Binary Search for 20 in intArray: " + Arrays.binarySearch(intArray, 20));
     }
 }
+
+// TEST:  -> Initial intArray: [0, 0, 0, 0, 0]\nstringArray: [apple, banana, cherry]\nModified intArray: [10, 20, 30, 0, 0]\nElement at index 1: 20\nLength of intArray: 5\nLength of stringArray: 3\nIterating intArray: 10 20 30 0 0 \nIterating stringArray (enhanced for loop): apple banana cherry \nCopied intArray: [10, 20, 30, 0, 0]\nPartial copy of intArray: [10, 20, 30]\nLarger copy of intArray: [10, 20, 30, 0, 0, 0, 0]\nRange copy of intArray: [20, 30, 0]\nSorted intArray: [0, 0, 10, 20, 30]\n[0, 0, 10, 20, 30]\nSorted stringArray: [apple, banana, cherry]\nBinary Search for 20 in intArray: 3

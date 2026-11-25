@@ -2,6 +2,18 @@
 // Time: O(n) - one frequency pass + one pass over at most 5 types
 // Space: O(1) - HashMap bounded by 5 bird types
 
+/*
+! HackerRank: an array of bird sightings, each entry a type id between 1 and 5. Return the id of the most frequently sighted type; if several types tie on sightings, return the SMALLEST such id.
+*/
+
+/*
+! Example: sightings [1, 4, 4, 4, 5, 3] → type 4 (three times).
+*/
+
+//! Count frequencies with a HashMap (bounded by 5 keys, so O(n) single pass).
+//! Then one pass over the map entries picking the highest count, breaking ties by the smaller key — count > max, or count == max && value < current.
+//! O(n) time, O(1) space (≤5 entries). stdin-driven main — run the file itself.
+
 import java.io.*;
 import java.math.*;
 import java.security.*;

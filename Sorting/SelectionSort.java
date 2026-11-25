@@ -2,6 +2,14 @@
 // Time: O(n^2) - always all pairs
 // Space: O(1) - in-place
 
+/*
+! Sort an integer array in ascending order using Selection Sort: on every pass, select the minimum of the unsorted suffix and swap it to the front boundary.
+*/
+
+/*
+! The file prints the array before and after sorting.
+*/
+
 import java.util.Arrays;
 
 public class SelectionSort {
@@ -40,3 +48,5 @@ public class SelectionSort {
     }
 
 }
+
+// TEST:  -> Before sorting: [64, 34, 25, 12, 22, 11, 90, 1]\nAfter sorting:  [1, 11, 12, 22, 25, 34, 64, 90]

@@ -1,6 +1,15 @@
 //TODO: Return sorted squares of a sorted array in O(n) with a two-pointer approach - LeetCode 977
 // Time: O(n) - single pass filling from the largest end
 // Space: O(n) - result array
+// SOLVE: int[] sortedSquares(int[] nums)
+
+/*
+! Given an integer array nums sorted in non-decreasing order (possibly with negatives), return the squares of each number sorted non-decreasingly — in O(n) with two pointers.
+*/
+
+/*
+! Example: [-4, -1, 0, 3, 10] → [0, 1, 9, 16, 100]; [-7, -3, 2, 3, 11] → [4, 9, 9, 11].
+*/
 
 public class Square_of_SortedArray_OP {
     public int[] sortedSquares(int[] nums) {
@@ -28,3 +37,6 @@ public class Square_of_SortedArray_OP {
         return sqr; // Example: [-4,-1,0,3,10] → [0,1,9,16,100]
     }
 }
+
+// TEST: nums=[-4,-1,0,3,10] -> [0,1,3,9,16]
+// TEST: nums=[-7,-3,2,3,11] -> [4,9,9,11]

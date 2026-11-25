@@ -2,6 +2,22 @@
 // Time: O(1) per operation
 // Space: O(n) - balance array of n accounts
 
+/*
+! Design a bank account system (LeetCode design problem). A bank has n accounts numbered 1..n with initial balances given in an array.
+*/
+
+/*
+! Implement transfer(account1, account2, money), deposit(account, money) and withdraw(account, money). Every operation must validate the account number and — for withdrawals/transfers — the balance, returning false and doing nothing when invalid, true when it succeeded.
+*/
+
+/*
+! All amounts are 64-bit.
+*/
+
+//! Plain balance array with O(1) operations — no data structure cleverness needed.
+//! One isValid() guard (1 <= account <= n) protects every operation; withdrawals/transfers additionally check balance[account-1] >= money before mutating.
+//! Transfer = withdraw-then-deposit semantics inside a single validation.
+
 public class Bank {
     private long[] balance;
     private int n;

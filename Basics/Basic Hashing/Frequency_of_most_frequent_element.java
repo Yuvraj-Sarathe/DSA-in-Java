@@ -1,10 +1,15 @@
 //TODO: Find the highest and lowest frequency elements in an array
 // Time: O(n) - one frequency pass + one pass over map entries
 // Space: O(u) - HashMap of unique elements
+// SOLVE: int[] findFrequency(int[] arr)
 
 /*
 ! Problem Statement: Problem Statement: Given an array of size N. Find the highest and lowest frequency element.
 */
+
+//! One HashMap counting pass, then a single sweep over its entries tracking both extremes at once.
+//! Highest: count > maxFreq, ties broken toward the SMALLER element (count == maxFreq && element < maxEle).
+//! Lowest: same pattern with minFreq, also tie-breaking to the smaller element. Returns [maxEle, minEle] — order matters for the tests.
 
 import java.util.*;
 
@@ -40,3 +45,6 @@ public class Frequency_of_most_frequent_element {
         return new int[] { maxEle, minEle };
     }
 }
+
+// TEST: arr=[10,20,20,30,30,30] -> [30,10]
+// TEST: arr=[5,5,2,2] -> [2,2]

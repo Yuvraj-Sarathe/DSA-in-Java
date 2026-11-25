@@ -1,6 +1,7 @@
 //TODO: Given a string s, sort it in decreasing order based on the frequency of the characters. The frequency of a character is the number of times it appears in the string.
 
 //! LEETCODE 451
+// SOLVE: String frequencySort(String s)
 
 /*
 Input: "tree"
@@ -26,6 +27,18 @@ Step 3: Rebuild backwards
 - Index 1: contains 'r' and 't'. Repeat 'r' 1 time -> "eer". Repeat 't' 1 time -> "eert"
 
 */
+
+/*
+! Given a string s, sort it in decreasing order based on the frequency of the characters — characters that occur more often come first, and any tie order is acceptable.
+*/
+
+/*
+! Example: "tree" → "eert" (e twice, then r and t once each).
+*/
+
+//! Bucket sort on frequency: count each character with a HashMap.
+//! Drop every character into buckets[frequency] — an array of Lists indexed by how many times it appears (max index = s.length()).
+//! Rebuild the answer from the highest bucket down, repeating each character `freq` times with String.repeat(). O(n) counting + O(n) rebuild — no comparison sort needed.
 
 import java.util.*;
 public class SortbyFreq {
@@ -61,3 +74,5 @@ public class SortbyFreq {
         return result.toString();
     }
 }
+
+// TEST: s="tree" -> eert

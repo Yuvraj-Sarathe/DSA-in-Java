@@ -2,6 +2,18 @@
 // Time: O(rows * cols) - nested loops print every cell
 // Space: O(1) - only loop counters
 
+/*
+! Print the HOURGLASS pattern: an inverted pyramid sitting on top of a regular pyramid, both centered, with odd star counts 9-7-5-3-1 then 3-5-7-9 (n = 5).
+*/
+
+/*
+! Expected output: `*********`, ` *******`, `  *****`, `   ***`, `    *`, `   ***`, `  *****`, ` *******`, `*********`.
+*/
+
+//! Upper half: i leading spaces then 2*(n-i)-1 stars (the reverse pyramid). Lower half starts at i = 1 — skipping the duplicate middle row — with n-i-1 spaces then 2*i+1 stars.
+//! Two outer loops × two inner loops each; the in-file analysis tables give both halves' formulas.
+//! O(n²) time, O(1) space.
+
 public class Pattern17 {
     public static void main(String[] args) {
         int n = 5;
@@ -74,3 +86,5 @@ public class Pattern17 {
         }
     }
 }
+
+// TEST:  -> *********\n *******\n  *****\n   ***\n    *\n   ***\n  *****\n *******\n*********

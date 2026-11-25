@@ -1,3 +1,4 @@
+// SOLVE: int kthGrammar(int n, int k)
 /* LEETCODE: 779 (Medium)
 TODO: We build a table of n rows (1-indexed). We start by writing 0 in the 1st row. Now in every subsequent row, we look at the previous row and replace each occurrence of 0 with 01, and each occurrence of 1 with 10.
 
@@ -22,15 +23,22 @@ mid = 2^(n-2)
 */
 
 /*
-! ALGO:
-
-if(n==1) return 0; (base case as the first row only has 0)
-we calculate mid point
-* if k <= mid (k is just the index of the number in that row, so if mid is larger than the k then 
-* we are in the first half of the row) return what was k's value in previous row
-* if k > mid we will return the opposite of whatever k was in last
-
+! We build a table of n rows (1-indexed). Row 1 contains a single 0. In every subsequent row, each occurrence of 0 in the previous row is replaced by 01, and each occurrence of 1 is replaced by 10.
 */
+
+/*
+! Example: n = 3 gives rows 0, 01, 0110. Given n and k, return the kth (1-indexed) symbol in row n — without building the whole table.
+*/
+
+/*
+! Constraints: 1 <= n <= 30, 1 <= k <= 2^(n-1).
+*/
+
+//! Recursive halving — the table never gets built: row n has length 2^(n-1), its first half is exactly row n-1, and its second half is row n-1 with every bit flipped.
+//! Base case: n == 1 means the row is just "0" → return 0.
+//! mid = 2^(n-2) is the length of row n-1. If k <= mid, we're in the copy half: the answer is kthGrammar(n-1, k), unchanged.
+//! If k > mid, we're in the mirrored half: look up position k-mid in row n-1 and return the OPPOSITE bit (`== 0 ? 1 : 0`).
+//! O(n) recursion depth, O(1) work per level. (Even faster: bit tricks show the answer is the popcount parity of k-1 — worth trying after the recursion clicks.)
 
 class Solution {
     public int kthGrammar(int n, int k) {
@@ -46,3 +54,7 @@ class Solution {
         }
     }
 }
+
+// TEST: n=1, k=1 -> 0
+// TEST: n=2, k=1 -> 0
+// TEST: n=4, k=5 -> 1

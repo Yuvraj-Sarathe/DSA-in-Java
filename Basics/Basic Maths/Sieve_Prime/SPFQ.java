@@ -2,6 +2,14 @@
 // Time: O(MAX log log MAX) precompute + O(log n) per query
 // Space: O(MAX) - SPF array
 
+/*
+! Precompute the Smallest Prime Factor (SPF) of every number up to MAX using a sieve, then answer "factorize n" queries in O(log n) by repeatedly dividing by spf[n]. Runs a demo main (sieve(1000), factorizes 120 and 37).
+*/
+
+/*
+! Example: factorization of 120 → [2, 2, 2, 3, 5]; 37 (prime) → [37].
+*/
+
 import java.util.*;
 
 public class SPFQ {
@@ -44,3 +52,5 @@ public class SPFQ {
         System.out.println(getFactorization(37));
     }
 }
+
+// TEST:  -> [2, 2, 2, 3, 5]\n[37]

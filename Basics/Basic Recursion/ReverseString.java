@@ -1,6 +1,15 @@
 //TODO: Reverse a character array using two-pointer recursion (iterative version lives in ../Basic Strings/Reverse_String.java) - LeetCode 344
 // Time: O(n) - one swap per level
 // Space: O(n) - recursion stack
+// SOLVE: void reverseString(char[] s)
+
+/*
+! Reverse a character array in place using recursion (the iterative two-pointer version lives in Basics/Basic Strings/Reverse_String.java). Nothing is returned — the array is mutated.
+*/
+
+/*
+! Example: ['h','e','l','l','o'] becomes "olleh".
+*/
 
 public class ReverseString {
     //! Iterative Approach -> visit ../Basic Strings/Reverse_String.java for that approach
@@ -17,3 +26,6 @@ public class ReverseString {
         reverseHelper(arr, L + 1, R - 1);
     }
 }
+
+// TEST: s=["h","e","l","l","o"] -> olleh
+// TEST: s=["H","a","n","n","a","h"] -> hannaH

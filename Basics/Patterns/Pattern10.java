@@ -2,6 +2,18 @@
 // Time: O(rows * cols) - nested loops print every cell
 // Space: O(1) - only loop counters
 
+/*
+! Print a CENTERED diamond: 2n rows (n = 5 gives 10) where each row is leading spaces plus a mirrored star count, kept symmetric around the middle. The file's own analysis block derives the exact formulas — read it after the statement.
+*/
+
+/*
+! Expected output (n = 5): a blank first row, then stars growing 1..5 centered, then shrinking 4..1 — e.g. `    * `, `   * * `, `  * * * ` ... `* * * * * ` ... `    *`.
+*/
+
+//! Same mirrored skeleton as Pattern8 (stars = `row > n ? 2n - row : row`), PLUS centering: spaces = n - stars.
+//! Three prints per row: spaces loop, stars loop, newline. The in-file ═ analysis table maps every row 0..9 to its star/space counts.
+//! O(n²) time, O(1) space.
+
 public class Pattern10 {
     public static void main(String[] args) {
         int n = 5;
@@ -66,3 +78,5 @@ public class Pattern10 {
         }
     }
 }
+
+// TEST:  ->      \n    * \n   * * \n  * * * \n * * * * \n* * * * * \n * * * * \n  * * * \n   * * \n    *

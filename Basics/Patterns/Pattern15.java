@@ -2,6 +2,18 @@
 // Time: O(rows * cols) - nested loops print every cell
 // Space: O(1) - only loop counters
 
+/*
+! Print a centered NUMBER PYRAMID where each row is a palindrome: descending numbers down to 1, then ascending back up — row 3 is `32123`.
+*/
+
+/*
+! Expected output (n = 5): `    1`, `   212`, `  32123`, ` 4321234`, `543212345`.
+*/
+
+//! Three inner loops per row: n - i leading spaces, then descending j from i to 1, then ascending j from 2 to i.
+//! Starting the ascending loop at 2 (skipping 1) is exactly what makes each row a palindrome instead of printing `1` twice.
+//! O(n²) time, O(1) space.
+
 public class Pattern15 {
     public static void main(String[] args) {
         int n = 5;
@@ -54,3 +66,5 @@ public class Pattern15 {
         }
     }
 }
+
+// TEST:  ->     1\n   212\n  32123\n 4321234\n543212345

@@ -1,6 +1,15 @@
 //TODO: Count distinct ways to climb n stairs (1 or 2 steps) with memoised recursion - LeetCode 70
 // Time: O(n) - each subproblem solved once
 // Space: O(n) - memo array + recursion stack
+// SOLVE: int climbStairs(int n)
+
+/*
+! You are climbing a staircase with n steps. Each time you can climb either 1 or 2 steps. In how many distinct ways can you reach the top?
+*/
+
+/*
+! Example: n = 2 → 2 ways (1+1, 2); n = 3 → 3 ways (1+1+1, 1+2, 2+1). This is Fibonacci in disguise.
+*/
 
 public class ClimbStairs {
     //! Recursion: O(n) time and O(n) space
@@ -50,3 +59,7 @@ class Solution {
         return current;
     }
 }
+
+// TEST: n=2 -> 2
+// TEST: n=3 -> 3
+// TEST: n=5 -> 8

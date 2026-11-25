@@ -2,6 +2,14 @@
 // Time: O(n^2) worst/average, O(n) best (nearly sorted)
 // Space: O(1) - in-place
 
+/*
+! Sort an integer array in ascending order using Insertion Sort: grow a sorted prefix one element at a time by taking the next element and sliding it backwards to its correct slot — like sorting playing cards in your hand.
+*/
+
+/*
+! The file prints the array before and after sorting.
+*/
+
 import java.util.Arrays;
 
 public class InsertionSort {
@@ -35,3 +43,5 @@ public class InsertionSort {
         System.out.println("After sorting:  " + Arrays.toString(numbers));
     }
 }
+
+// TEST:  -> Before sorting: [64, 34, 25, 12, 22, 11, 90]\nAfter sorting:  [11, 12, 22, 25, 34, 64, 90]

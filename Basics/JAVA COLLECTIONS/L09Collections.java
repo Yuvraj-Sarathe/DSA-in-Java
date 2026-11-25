@@ -2,6 +2,14 @@
 // Time: O(n log n) for sort, O(n) for reverse/shuffle
 // Space: O(n) - the list being processed
 
+/*
+! Reference demo of the java.util.Collections utility class: the immutable helpers (emptyList/singletonList/unmodifiableList, and the same trio for maps), min/max, sort, reverse, sort with Comparator.reverseOrder(), shuffle, frequency counting — then custom sorting of POJOs with Comparator.comparing and Comparator.comparingInt.
+*/
+
+/*
+! Run as its own main; each utility prints its effect on the demo list.
+*/
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;

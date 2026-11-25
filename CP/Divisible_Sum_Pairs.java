@@ -2,6 +2,18 @@
 // Time: O(n^2) - all i<j pairs checked
 // Space: O(1) - only the counter
 
+/*
+! HackerRank classic: given n integers and a target k, count the pairs of indices (i, j) with i < j whose sum ar[i] + ar[j] is divisible by k.
+*/
+
+/*
+! Example: ar = [1, 3, 2, 6, 1, 2], k = 3 → 5 pairs: (0,2), (0,5), (1,4), (2,4), (3,5).
+*/
+
+//! Straight double loop over all i < j pairs, counting (ar.get(i) + ar.get(j)) % k == 0.
+//! O(n^2) is the honest, intended complexity here — n is small on HackerRank.
+//! Faster exists (count remainders mod k, pair r with k-r), but the problem is the warm-up, not the optimisation. Note: stdin-driven main — run the file, no harness.
+
 import java.io.*;
 import java.math.*;
 import java.security.*;

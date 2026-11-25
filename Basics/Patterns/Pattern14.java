@@ -2,6 +2,18 @@
 // Time: O(rows * cols) - nested loops print every cell
 // Space: O(1) - only loop counters
 
+/*
+! Print the BUTTERFLY pattern: two mirrored wings of stars separated by a gap of spaces. n = 5 gives 10 rows — wings grow 1..5 stars while the gap shrinks 8..0, then everything mirrors back down.
+*/
+
+/*
+! Expected output: `*        *`, `**      **`, `***    ***`, `****  ****`, `**********`, and then those same five rows in reverse.
+*/
+
+//! Each row = 3 inner loops: i left stars, 2*(n-i) middle spaces, i right stars.
+//! Two outer loops — upper half i = 1..n, lower half i = n..1 (the mirror). The in-file analysis table derives all the counts.
+//! O(n²) time, O(1) space.
+
 public class Pattern14 {
     public static void main(String[] args) {
         int n = 5;
@@ -65,3 +77,5 @@ public class Pattern14 {
         }
     }
 }
+
+// TEST:  -> *        *\n**      **\n***    ***\n****  ****\n**********\n**********\n****  ****\n***    ***\n**      **\n*        *

@@ -2,6 +2,18 @@
 // Time: O(1) per operation
 // Space: O(n) - stack contents
 
+/*
+! Reference demo of java.util.Stack (LIFO): push, pop, peek, size/isEmpty/contains, and the difference between indexOf (0-based from the BOTTOM) and search (1-based from the TOP).
+*/
+
+/*
+! Run the file as its own main; each operation prints the stack state.
+*/
+
+//! push/pop/peek are all O(1) — Stack is backed by Vector.
+//! The same element gets two different answers: indexOf counts like a list (bottom = 0), search counts like a stack (top = 1).
+//! clear() empties it; isEmpty() confirms. In real code prefer ArrayDeque (L04) — legacy Stack is synchronized and slower.
+
 import java.util.Stack;
 
 // A Stack is a LIFO (Last-In, First-Out) data structure.
@@ -38,3 +50,5 @@ public class L02Stacks{
         System.out.println("IsEmpty after clear: " + animals.isEmpty());
     }
 }
+
+// TEST:  -> Stack: [Dog, Cat, Horse]\nPeek: Horse\nPop Stack: [Dog, Cat]\nSize: 2\nIsEmpty: false\nContains 'Cat': true\nIndex of Horse: -1\nIndex of Cat: 1\nIndex of Dog: 0\nSearch Horse: -1\nSearch Cat: 1\nSearch Dog: 2\nClear Stack: []\nIsEmpty after clear: true

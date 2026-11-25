@@ -2,6 +2,18 @@
 // Time: O(1) per equals/hashCode call
 // Space: O(1) - two field reads
 
+/*
+! A small POJO (name + rollNo) demonstrating the equals/hashCode contract that hash-based collections rely on — it's the data class L09Collections uses to show custom sorting.
+*/
+
+/*
+! Not a runnable exercise: it exists as a reusable data-only class (it deliberately no longer implements Comparable).
+*/
+
+//! hashCode() via `Objects.hash(rollNo)`; equals() compares rollNo behind the standard this == obj / null / getClass() guards.
+//! toString() renders as name(rollNo) so printed collections stay readable.
+//! The contract: equal objects MUST have equal hashes — override the pair together or HashSet/HashMap silently misbehave.
+
 import java.util.Objects;
 
 // A simple POJO (Plain Old Java Object) to represent a student.

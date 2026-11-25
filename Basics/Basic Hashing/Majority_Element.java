@@ -1,6 +1,11 @@
 //TODO: Return the element that appears more than n/2 times in an array - LeetCode 169
 // Time: O(n) - one pass with early exit
 // Space: O(u) - HashMap of frequencies
+// SOLVE: int majorityElement(int[] nums)
+
+//! Count each element with a HashMap as you walk the array, and compare its count against majorityCount = nums.length / 2 right away.
+//! The moment any count exceeds n/2, return that element — early exit, no second pass needed.
+//! Guaranteed to exist by the problem, so the trailing return -1 is unreachable. O(n) time, O(u) space. (Boyer–Moore voting does it in O(1) space — the natural follow-up.)
 
 import java.util.HashMap;
 import java.util.Map;
@@ -26,3 +31,6 @@ public class Majority_Element {
         return -1;
     }
 }
+
+// TEST: nums=[3,2,3] -> 3
+// TEST: nums=[2,2,1,1,1,2,2] -> 2

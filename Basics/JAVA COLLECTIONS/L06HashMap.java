@@ -2,6 +2,18 @@
 // Time: O(1) average per lookup, O(n) for full iteration
 // Space: O(n) - map entries
 
+/*
+! Reference demo of HashMap (key → value pairs): put, get, containsKey/containsValue, keySet/values views, remove, putIfAbsent, entrySet iteration WITH in-place value updates, getOrDefault, size/isEmpty/clear.
+*/
+
+/*
+! Run the file as its own main; the class comment lists the key characteristics — unordered, O(1) average, one null key allowed, not synchronized (use ConcurrentHashMap for thread safety).
+*/
+
+//! put overwrites; putIfAbsent only writes when the key is missing — the two write semantics side by side.
+//! entrySet() lets you mutate values while iterating (entry.setValue(...)); iterating keySet() alone doesn't give you the values.
+//! getOrDefault is the counting-map workhorse — the same pattern this repo's frequency solutions use.
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -89,3 +101,5 @@ public class L06HashMap {
         System.out.println("Is the map empty now? " + map.isEmpty());
     }
 }
+
+// TEST:  -> Initial HashMap: {four=4, one=1, two=2, three=3, five=5}\nValue of 'one': 1\nValue of 'three': 3\nContains key 'one'? true\nContains key 'six'? false\nContains value 1? true\nContains value 6? false\nAll keys: [four, one, two, three, five]\nAll values: [4, 1, 2, 3, 5]\nMap after removing 'one': {four=4, two=2, three=3, five=5}\nMap after adding 'twenty-two': {four=4, twenty-two=22, two=2, three=3, five=5}\nMap after putIfAbsent 'eleven': {four=4, eleven=11, twenty-two=22, two=2, three=3, five=5}\nMap after putIfAbsent 'two' again: {four=4, eleven=11, twenty-two=22, two=2, three=3, five=5}\n\nIterating and updating values using entrySet():\nKey: four, New Value: 40\nKey: eleven, New Value: 110\nKey: twenty-two, New Value: 220\nKey: two, New Value: 20\nKey: three, New Value: 30\nKey: five, New Value: 50\n\nUsing getOrDefault:\nValue for 'two': 20\nValue for 'one': -1\n\nCurrent size of the map: 6\nIs the map empty? false\n\nMap after clearing: {}\nIs the map empty now? true

@@ -1,0 +1,30 @@
+# dsarevignore — like .gitignore, but for the DSA REV app.
+#
+# The app re-reads this file on every sync: add or remove a line, then press
+# Sync (or just reload any app page). No app restart needed.
+#
+# MODES (one per file — write a header line to switch)
+#   [exclude]        listed items are HIDDEN from the app (this file's mode)
+#   [only]           ONLY the listed items appear in the app
+#
+# PATTERNS (one per line; # comments and blank lines are ignored)
+#   Basics/Patterns/       a folder and everything inside it
+#   Temp.java              bare name matches any file/folder with that name
+#   Misc/Draft.java        a specific path
+#   !Basics/Patterns/Knapsack.java
+#                          exception — flips the decision for that path
+#                          (re-include it in [exclude], hide it in [only])
+#
+# Notes:
+#   - Matching is case-insensitive; the LAST matching line wins.
+#   - Hidden problems keep their revision history (they are archived, not
+#     deleted) and come back automatically if you remove the pattern.
+#   - Files are only ever *.java — no need to ignore .md or dot-files.
+
+[exclude]
+
+# Visual pattern-practice drawings, not revision questions
+Basics/Patterns/
+
+# Java collections API reference files — not interview questions
+Basics/JAVA COLLECTIONS/

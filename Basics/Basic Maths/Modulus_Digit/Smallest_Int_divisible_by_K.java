@@ -1,6 +1,15 @@
 //TODO: Find the length of the smallest repunit (1, 11, 111, ...) divisible by k, or -1 - LeetCode 1015
 // Time: O(k) - at most k remainders before one repeats
 // Space: O(1) - only remainder and count
+// SOLVE: int smallestRepunitDivByK(int k)
+
+/*
+! Given a positive integer k, return the LENGTH of the smallest number made only of 1s (a repunit: 1, 11, 111, ...) that is divisible by k, or -1 if none exists.
+*/
+
+/*
+! Example: k = 1 → 1; k = 2 → -1 (repunits are odd); k = 3 → 3 (111 = 3 × 37).
+*/
 
 public class Smallest_Int_divisible_by_K {
     public int smallestRepunitDivByK(int k) {
@@ -23,3 +32,7 @@ public class Smallest_Int_divisible_by_K {
         return count;
     }
 }
+
+// TEST: k=1 -> 1
+// TEST: k=2 -> -1
+// TEST: k=3 -> 3

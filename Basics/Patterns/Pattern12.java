@@ -2,6 +2,17 @@
 // Time: O(rows * cols) - nested loops print every cell
 // Space: O(1) - only loop counters
 
+/*
+! Print a number triangle where row i prints its own row number i, exactly i times.
+*/
+
+/*
+! Expected output: `1 `, `2 2 `, `3 3 3 `, `4 4 4 4 `, `5 5 5 5 5 `.
+*/
+
+//! Inner loop runs i times printing i — the constant-per-row trick from Pattern4, but with space separators.
+//! The in-file analysis table shows the row/count/value mapping. O(n²) time, O(1) space.
+
 public class Pattern12 {
     public static void main(String[] args) {
         int n = 5;
@@ -44,3 +55,5 @@ public class Pattern12 {
         }
     }
 }
+
+// TEST:  -> 1 \n2 2 \n3 3 3 \n4 4 4 4 \n5 5 5 5 5

@@ -132,3 +132,78 @@ Every solution in this repo adheres to **Interview-Grade Standards**:
 *Last System Update: January 2025*
 
 </div>
+
+---
+
+## 🔁 DSA REV — App Integration
+
+The **DSA REV** app (`DSAREV`) tracks this repository automatically: every
+`.java` file becomes a revision-ready problem with its statement, notes and
+code synced into the app. No manual entry, no imports — keep solving here and
+the app picks it up on every sync.
+
+### What the app parses per file
+
+| Convention | Becomes in the app |
+|---|---|
+| `//TODO: <one-line gist> - LeetCode 70` | Problem gist + LeetCode id |
+| `/* ! ... */` block paragraphs | **Statement** (each paragraph = one block) |
+| `//! note` (anywhere in the file) | **Approach note** |
+| `// Time: O(n) ...` / `// Space: O(n) ...` | Complexity fields + notes |
+| `TITLE:`, `LINK:`, `TOPIC(S):`, `DIFFICULTY:`, `SOURCE:`, `NOTES:`, `APPROACH:`, `STATEMENT:` header keys | Optional overrides |
+| Folder path (`Basics/Basic Hashing/…`) | Topic tags |
+| Folder named `Easy` / `Medium` / `Hard` | Difficulty (else "Unknown") |
+| File name | Display title (`Merge_Two_Sorted_Lists` → "Merge Two Sorted Lists") |
+
+### Grouping
+
+Files that solve the same problem merge into one problem with multiple
+solutions — the same file name in different folders (e.g. `Valid_Anagram` in
+two places) or an `X2` / `X_2` variant suffix. Bare digit tails (`Pattern1` …
+`Pattern17`) always stay separate.
+
+### Editing from the app
+
+Code edits in the app autosave locally; **Save to file** writes them back into
+this repo. Files with unsaved app edits are never overwritten by a sync — push
+them first. Everything else (statement, notes, topics) is owned by the repo:
+edit the file, re-sync, done.
+
+### LeetCode-style runs: `// SOLVE:` + `// TEST:` (added Nov 2026)
+
+A growing subset of files carries two extra machine-readable lines that let the
+app run a problem **without any `main()`**: the app generates a temporary
+harness, feeds it your attempt and prints a per-case PASS/FAIL verdict with a
+pass rate — just like an online judge.
+
+```java
+// SOLVE: ListNode mergeTwoLists(ListNode list1, ListNode list2)   ← entry point
+// ...solution code...
+// TEST: list1=[1,2,4], list2=[1,3,4] -> [1,1,2,3,4,4]            ← test cases
+// TEST: list1=[], list2=[] -> []
+```
+
+* `// SOLVE:` (near the top) declares the method to call: `[static]` prefix for
+  static methods, then return type, name and parameter list. One per file.
+* `// TEST:` lines (usually at the end) each hold one case:
+  `paramName=literal, paramName=literal -> expectedLiteral`. Parameter names
+  must match the SOLVE signature order.
+* **Literals** are a JSON-ish subset: numbers, `true`/`false`, `"strings"`
+  (escapes `\n` `\t` `\\` `\"`), `'c'`, and nested arrays — plus `ListNode`/`TreeNode`
+  shorthand: a flat array `[1,2,4]` builds a linked list/tree (level order).
+* **`-> ""`** is the empty-string expectation (unquoted, because `"->"` content
+  is taken literally otherwise).
+* **Empty lists:** `[]` as an argument means a null `ListNode`/`TreeNode` head,
+  and a null list/tree result is shown as `[]` — matching LeetCode semantics.
+* **Void methods** that print nothing get their (possibly mutated) arguments
+  serialized back, so in-place mutators like `reverseArray(int[])` are testable.
+* Whole-number `double`s print without the trailing `.0` (`4.0` → `4`).
+* If the code references `ListNode`/`TreeNode` without defining them, the app
+  injects standard definitions automatically (they never need to be pasted).
+
+Some files intentionally have no SOLVE/TEST: interactive mains that read
+`stdin` (Factorial, CP problems, basic recursion demos), reference/demonstration
+files (JAVA COLLECTIONS demos, Bank), and files with multiple classes. Pattern
+and sorting files use captured-stdout replay cases instead. Attempt code is
+never written back into this repo — it lives in the app only.
+

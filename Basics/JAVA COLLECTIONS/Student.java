@@ -3,6 +3,19 @@
 // Space: O(1) - two field reads
 
 // Student class for HashSet demonstration - shows proper equals/hashCode implementation
+
+/*
+! The POJO for the custom-object collection demos (see Custom.java): a Student with name + rollNo that overrides equals and hashCode so hash-based collections treat two students with the same rollNo as the same student.
+*/
+
+/*
+! Not a standalone exercise — it's the data half of the equals/hashCode lesson.
+*/
+
+//! hashCode built on rollNo only (the prime-multiplier pattern); equals checks reference identity, null, exact class, then the field.
+//! Both must be overridden TOGETHER — the contract is: equal objects → equal hashes, or HashSet/HashMap lookups break silently.
+//! The toString override is what makes Custom.java's printed set human-readable.
+
 public class Student{
     String name;
     int rollNo;

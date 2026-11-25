@@ -1,6 +1,15 @@
 //TODO: Find all divisors of n in O(sqrt(n)) by pairing i and n/i
 // Time: O(sqrt(n)) - loop up to sqrt(n)
 // Space: O(d) - list of divisors (d = number of divisors)
+// SOLVE: int[] divisors(int n)
+
+/*
+! Given a positive integer n, return ALL of its divisors as a sorted array — using the √n pairing trick instead of scanning 1..n.
+*/
+
+/*
+! Example: 36 → [1, 2, 3, 4, 6, 9, 12, 18, 36]; 1 → [1]; 12 → [1, 2, 3, 4, 6, 12].
+*/
 
 import java.util.*;
 
@@ -24,3 +33,7 @@ public class Divisors {
         return list.stream().mapToInt(x -> x).toArray(); // Convert List to int[]
     }
 }
+
+// TEST: n=36 -> [1,2,3,4,6,9,12,18,36]
+// TEST: n=1 -> [1]
+// TEST: n=12 -> [1,2,3,4,6,12]

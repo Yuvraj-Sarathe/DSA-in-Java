@@ -1,6 +1,7 @@
 //TODO: Check if two strings are anagrams using a HashMap frequency map - LeetCode 242
 // Time: O(n) - count s then consume with t
 // Space: O(k) - HashMap over distinct characters (k <= n)
+// SOLVE: boolean isAnagram(String s, String t)
 
 
 import java.util.Map;
@@ -26,3 +27,6 @@ public class Valid_Anagram {
     ! Array-frequency Approach -> visit ../Basic Strings/Valid_Anagram.java for that approach
     */
 }
+
+// TEST: s="anagram", t="nagaram" -> true
+// TEST: s="rat", t="car" -> false

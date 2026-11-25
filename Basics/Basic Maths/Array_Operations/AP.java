@@ -1,6 +1,19 @@
 //TODO: Check if an array can be rearranged into an arithmetic progression - LeetCode 1502
 // Time: O(n log n) - sorting dominates
 // Space: O(1) - in-place sort (O(log n) sort stack)
+// SOLVE: boolean canMakeArithmeticProgression(int[] arr)
+
+/*
+! Given an array of integers, return true if the elements can be REARRANGED to form an arithmetic progression — a sequence where the difference between consecutive elements is constant.
+*/
+
+/*
+! Example: [3, 5, 1] → true (rearranged: 1, 3, 5, common difference 2); [1, 2, 4] → false; arrays with ≤ 2 elements are always true.
+*/
+
+//! Sort the array — the candidate AP order is just sorted order.
+//! Fix diff = arr[1] - arr[0], then verify every consecutive pair matches it.
+//! First mismatch → false; full pass → true. O(n log n) for the sort, O(1) extra.
 
 import java.util.*;
 
@@ -22,3 +35,7 @@ public class AP {
         return true;
     }
 }
+
+// TEST: arr=[3,5,1] -> true
+// TEST: arr=[1,2,4] -> false
+// TEST: arr=[1] -> true

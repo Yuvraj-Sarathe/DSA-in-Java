@@ -1,6 +1,15 @@
 //TODO: Add 1 to a number represented as a digit array (handle carry / overflow digit) - LeetCode 66
 // Time: O(n) - one right-to-left pass
 // Space: O(1) - extra array only when all digits are 9
+// SOLVE: int[] plusOne(int[] digits)
+
+/*
+! A number is stored as an array of its decimal digits, most significant first. Add one to the number and return the resulting digit array.
+*/
+
+/*
+! Example: [1, 2, 3] → [1, 2, 4]; [9] → [1, 0]; [9, 9, 9] → [1, 0, 0, 0] (the only case that grows the array).
+*/
 
 public class Plus1 {
     public int[] plusOne(int[] digits) {
@@ -21,3 +30,7 @@ public class Plus1 {
         return result;
     }
 }
+
+// TEST: digits=[1,2,3] -> [1,2,4]
+// TEST: digits=[9] -> [1,0]
+// TEST: digits=[9,9,9] -> [1,0,0,0]

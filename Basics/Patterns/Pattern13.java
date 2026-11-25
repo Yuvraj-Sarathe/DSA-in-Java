@@ -2,6 +2,18 @@
 // Time: O(rows * cols) - nested loops print every cell
 // Space: O(1) - only loop counters
 
+/*
+! Print Floyd's triangle: a left-aligned triangle where the numbers run SEQUENTIALLY across rows — 1, then 2 3, then 4 5 6, and so on.
+*/
+
+/*
+! Expected output: `1 `, `2 3 `, `4 5 6 `, `7 8 9 10 `, `11 12 13 14 15 `.
+*/
+
+//! Key idea: an external counter `num` declared OUTSIDE the loops, printed and incremented per cell (`num++`) — it persists across rows.
+//! Row i still runs exactly i cells; only the printed value changes from anything row-derived to the running counter.
+//! O(n²) time, O(1) space.
+
 public class Pattern13 {
     public static void main(String[] args) {
         int n = 5, num = 1;
@@ -45,3 +57,5 @@ public class Pattern13 {
         }
     }
 }
+
+// TEST:  -> 1 \n2 3 \n4 5 6 \n7 8 9 10 \n11 12 13 14 15

@@ -2,6 +2,18 @@
 // Time: O(1) average for HashSet, O(log n) for TreeSet
 // Space: O(n) - set contents
 
+/*
+! Reference demo of the three main Set implementations: HashSet (no duplicates, no order, O(1)), LinkedHashSet (keeps insertion order), TreeSet (sorted order, O(log n)).
+*/
+
+/*
+! Covers duplicate-add no-op, remove, contains, size, union/intersection/difference, safe removal during iteration with Iterator.remove(), toArray, clear — then the same elements in a LinkedHashSet and a TreeSet to contrast ordering. Run as its own main.
+*/
+
+//! Set algebra in three lines: union = copy.addAll(other), intersection = copy.retainAll(other), difference = copy.removeAll(other).
+//! Iterator.remove() is the only legal deletion during iteration — calling set.remove inside a for-each throws ConcurrentModificationException.
+//! Same elements, three behaviors: hash order vs insertion order vs sorted order — shown by the LinkedHashSet/TreeSet tail of the demo.
+
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.TreeSet;
@@ -92,3 +104,5 @@ public class L05HashSet{
         System.out.println("TreeSet sorted order: " + treeSet); // [1, 2, 5, 8]
     }
 }
+
+// TEST:  -> Initial set: [32, 99, 85, 74]\nAfter duplicate add: [32, 99, 85, 74]\nAfter remove: [32, 99, 74]\ncontains(100): false\ncontains(99): true\nsize(): 3\nisEmpty(): false\nset2: [99, 100, 200]\nUnion: [32, 99, 100, 200, 74]\nIntersection: [99]\nDifference: [32, 74]\ncontainsAll([99, 32]): true\nIteration: 32 99 74 \nAfter iterator removal: [32, 74]\ntoArray(): [32, 74]\ntoArray(Integer[]): [32, 74]\nAfter clear - size: 0\nFinal set: []\nLinkedHashSet maintains order: [5, 2, 8, 1]\nTreeSet sorted order: [1, 2, 5, 8]

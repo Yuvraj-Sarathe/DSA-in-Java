@@ -1,18 +1,21 @@
 //TODO: Return the FizzBuzz sequence for 1..n - LeetCode 412
 // Time: O(n) - one pass
 // Space: O(n) - output list
-
-import java.util.*;
+// SOLVE: List<String> fizzBuzz(int n)
 
 /*
-! Given an integer n, return a string array answer (1-indexed) where:
-
-* answer[i] == "FizzBuzz" if i is divisible by 3 and 5.
-& answer[i] == "Fizz" if i is divisible by 3.
-~ answer[i] == "Buzz" if i is divisible by 5.
-! answer[i] == i (as a string) if none of the above conditions are true.
-
+! Given an integer n, return the FizzBuzz sequence for 1..n as a string list where:
 */
+
+/*
+! answer[i] == "FizzBuzz" if i is divisible by 3 and 5; "Fizz" if divisible by 3 only; "Buzz" if divisible by 5 only; and the number itself as a string otherwise.
+*/
+
+//! One pass from 1 to n building the answer list.
+//! Check i % 15 == 0 FIRST (divisible by both 3 and 5), then % 3, then % 5, else String.valueOf(i) — order matters, FizzBuzz must be tested before Fizz/Buzz.
+//! O(n) time, O(n) output.
+
+import java.util.*;
 
 public class FIZZBUZZ {
     public List<String> fizzBuzz(int n) {
@@ -28,3 +31,6 @@ public class FIZZBUZZ {
         return answer;
     }
 }
+
+// TEST: n=3 -> ["1","2","Fizz"]
+// TEST: n=5 -> ["1","2","Fizz","4","Buzz"]

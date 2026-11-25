@@ -2,6 +2,18 @@
 // Time: O(1) per end operation
 // Space: O(n) - backing array
 
+/*
+! Reference demo of ArrayDeque — the resizable double-ended queue that works as stack AND queue: offer/peek/poll at BOTH ends, push/pop for LIFO usage, plus getFirst/getLast, descendingIterator, toArray.
+*/
+
+/*
+! Run the file as its own main; every operation prints state, and the TEST line captures the expected stdout for replay.
+*/
+
+//! All end operations are O(1) amortized on a circular backing array; nulls aren't allowed and it's not thread-safe.
+//! One object, three personalities: push/pop (head) = stack, offer/poll (tail/head) = queue, offerFirst/pollLast = full deque.
+//! The file's closing note: prefer ArrayDeque over LinkedList and the legacy Stack class for both stack and queue work.
+
 import java.util.ArrayDeque;
 import java.util.Iterator;
 
@@ -78,3 +90,5 @@ public class L04ArrayDeque{
         // Preferred over LinkedList and legacy Stack class
     }
 }
+
+// TEST:  -> ArrayDeque: [50, 90, 20, 30, 40, 60]\npeek(): 50\npeekFirst(): 50\npeekLast(): 60\npoll(): 50\nAfter poll: [90, 20, 30, 40, 60]\npollFirst(): 90\nAfter pollFirst: [20, 30, 40, 60]\npollLast(): 60\nAfter pollLast: [20, 30, 40]\nAfter clear: []\nAfter push: [200, 100]\npop(): 200\nAfter add: [100, 300]\nremove(): 100\nelement(): 300\ngetFirst(): 300\ngetLast(): 300\nsize(): 1\nisEmpty(): false\ncontains(30): false\nForward: 300 \nReverse: 300 \ntoArray(): [300]\nAfter clear isEmpty(): true

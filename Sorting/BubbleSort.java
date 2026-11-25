@@ -2,6 +2,14 @@
 // Time: O(n^2) worst/average, O(n) best (already sorted, early exit)
 // Space: O(1) - in-place
 
+/*
+! Sort an integer array in ascending order using Bubble Sort: repeatedly walk the array swapping adjacent elements that are out of order, so the largest value "bubbles" to the end each pass.
+*/
+
+/*
+! The file prints the array before and after sorting.
+*/
+
 import java.util.Arrays;
 
 public class BubbleSort{
@@ -36,3 +44,5 @@ public class BubbleSort{
         System.out.println("After sorting:  " + Arrays.toString(numbers));
     }
 }
+
+// TEST:  -> Before sorting: [64, 34, 25, 12, 22, 11, 90]\nAfter sorting:  [11, 12, 22, 25, 34, 64, 90]

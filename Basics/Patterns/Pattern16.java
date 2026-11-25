@@ -2,6 +2,18 @@
 // Time: O(rows * cols) - nested loops print every cell
 // Space: O(1) - only loop counters
 
+/*
+! Print Pascal's triangle centered: each number is the sum of the two directly above it, edges are always 1 — the binomial coefficients C(i, j).
+*/
+
+/*
+! Expected output (n = 5): `     1 `, `    1 1 `, `   1 2 1 `, `  1 3 3 1 `, ` 1 4 6 4 1 `.
+*/
+
+//! No factorials: each row starts `num = 1` and advances with `num = num * (i - j) / (j + 1)` — the next value derived from the previous in the same row (C(i,j+1) = C(i,j) × (i-j)/(j+1)).
+//! Leading spaces n - i keep the triangle centered. The in-file analysis shows the math.
+//! O(n²) values, O(1) space — the integer division is exact because every intermediate is itself a binomial coefficient.
+
 public class Pattern16 {
     public static void main(String[] args) {
         int n = 5;
@@ -61,3 +73,5 @@ public class Pattern16 {
         }
     }
 }
+
+// TEST:  ->      1 \n    1 1 \n   1 2 1 \n  1 3 3 1 \n 1 4 6 4 1

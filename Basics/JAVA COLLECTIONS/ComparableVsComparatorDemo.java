@@ -2,6 +2,23 @@
 // Time: O(n log n) - Collections.sort per ordering
 // Space: O(n) - list + boxed elements
 
+/*
+! Reference demo of Java's two sorting mechanisms, using a list of movies: Comparable (the class's built-in "natural order") versus Comparator (an external, pluggable order).
+*/
+
+/*
+! The main sorts the same movie list four ways — natural order by year, by rating with a Comparator class, by title with a lambda Comparator, and by title with Comparator.comparing — printing the list after each sort.
+*/
+
+/*
+! Run the file as its own main; no harness cases (it's a demonstration).
+*/
+
+//! `Collections.sort(movies)` alone uses MovieComparable.compareTo — natural order = release year.
+//! `Collections.sort(movies, new RatingComparator())` overlays an external strategy: rating, descending.
+//! The lambda `(m1, m2) -> m1.getTitle().compareTo(m2.getTitle())` and the `Comparator.comparing(MovieComparable::getTitle)` method reference are the modern one-liners for ad-hoc orders.
+//! Pairs with MovieComparable.java and RatingComparator.java in this folder.
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;

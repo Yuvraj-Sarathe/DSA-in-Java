@@ -1,6 +1,19 @@
 //TODO: Reverse a 32-bit integer, returning 0 on overflow - LeetCode 7
 // Time: O(digits) - one pass building the reversed number
 // Space: O(1) - only rev and temp
+// SOLVE: int reverse(int x)
+
+/*
+! Given a signed 32-bit integer x, return x with its digits reversed. If reversing overflows the 32-bit range, return 0.
+*/
+
+/*
+! Example: 123 → 321; -123 → -321; 1534237469 → 0 (reversed would exceed Integer.MAX_VALUE).
+*/
+
+//! Remember the sign, work with Math.abs(x), peel digits with % 10 building rev = rev * 10 + rem.
+//! OVERFLOW GUARD before each multiply: if rev > Integer.MAX_VALUE / 10, or rev == MAX/10 and the next digit > 7, the result can't fit → return 0.
+//! Re-apply the sign at the end. O(digits) time, O(1) space. (Slick alternative: do everything in long and check the final value against the int range.)
 
 class Number_Reversed {
     public int reverse(int x) {
@@ -34,3 +47,7 @@ class Number_Reversed {
         return rev;
     }
 }
+
+// TEST: x=123 -> 321
+// TEST: x=-123 -> -321
+// TEST: x=1534237469 -> 0
