@@ -6,10 +6,6 @@
 ! Sort an integer array in ascending order using Insertion Sort: grow a sorted prefix one element at a time by taking the next element and sliding it backwards to its correct slot — like sorting playing cards in your hand.
 */
 
-/*
-! The file prints the array before and after sorting.
-*/
-
 import java.util.Arrays;
 
 public class InsertionSort {

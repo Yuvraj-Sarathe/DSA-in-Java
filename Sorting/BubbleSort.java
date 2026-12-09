@@ -6,10 +6,6 @@
 ! Sort an integer array in ascending order using Bubble Sort: repeatedly walk the array swapping adjacent elements that are out of order, so the largest value "bubbles" to the end each pass.
 */
 
-/*
-! The file prints the array before and after sorting.
-*/
-
 import java.util.Arrays;
 
 public class BubbleSort{
@@ -21,7 +17,7 @@ public class BubbleSort{
             return;
         }
         
-        for(int i=0; i<arr.length-2; i++){
+        for(int i=0; i<arr.length-1; i++){
             for(int j=0; j<arr.length-i-1; j++){
                 if(arr[j]>arr[j+1]){
                     swap(arr, j, j+1);

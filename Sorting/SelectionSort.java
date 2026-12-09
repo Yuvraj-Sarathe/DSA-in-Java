@@ -6,10 +6,6 @@
 ! Sort an integer array in ascending order using Selection Sort: on every pass, select the minimum of the unsorted suffix and swap it to the front boundary.
 */
 
-/*
-! The file prints the array before and after sorting.
-*/
-
 import java.util.Arrays;
 
 public class SelectionSort {
