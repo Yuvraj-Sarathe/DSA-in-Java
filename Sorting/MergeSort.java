@@ -15,12 +15,10 @@ public class MergeSort {
         if (arr == null || arr.length <= 1) {
             return;
         }
-        // Allocate the auxiliary array once to eliminate repeated heap allocations
-        int[] aux = new int[arr.length];
-        sort(arr, aux, 0, arr.length - 1);
+        sort(arr, 0, arr.length - 1);
     }
 
-    private static void sort(int[] arr, int[] aux, int left, int right) {
+    private static void sort(int[] arr, int left, int right) {
         if (left >= right) { // Base case if only 1 element
             return;
         }
@@ -28,27 +26,30 @@ public class MergeSort {
         // Overflow-safe midpoint calculation
         int mid = left + ((right - left) >>> 1); // right bitwise shift right by 1 = /2
 
-        sort(arr, aux, left, mid);
-        sort(arr, aux, mid + 1, right);
+        sort(arr, left, mid);
+        sort(arr, mid + 1, right);
 
         // Skip the merge if the two halves are already in ascending order
         if (arr[mid] <= arr[mid + 1]) {
             return;
         }
 
-        merge(arr, aux, left, mid, right);
+        merge(arr, left, mid, right);
     }
 
-    private static void merge(int[] arr, int[] aux, int left, int mid, int right) {
-        // Fast native memory copy into the pre-allocated auxiliary array
+    private static void merge(int[] arr, int left, int mid, int right) {
+        int size = right-left+1;
+        
+        // Allocate the auxiliary array once to eliminate repeated heap allocations
+        int[] aux = new int[arr.length];
         //* (sourceArray, sourceStartPos, destArray, destStartPos, numberOfElementsToCopy)
-        System.arraycopy(arr, left, aux, left, right - left + 1);
+        System.arraycopy(arr, left, aux, 0, size);
 
-        int i = left;
-        int j = mid + 1;
+        int i = 0;
+        int j = mid - left + 1;
 
         for (int k = left; k <= right; k++) {
-            if (j > right || (i <= mid && aux[i] <= aux[j])) {
+            if (j >= size || (i <= mid - left && aux[i] <= aux[j])){
                 arr[k] = aux[i++];
             } else {
                 arr[k] = aux[j++];
