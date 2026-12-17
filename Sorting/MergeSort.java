@@ -15,33 +15,30 @@ public class MergeSort {
         if (arr == null || arr.length <= 1) {
             return;
         }
-        sort(arr, 0, arr.length - 1);
+        int[] aux = new int[arr.length]; // Allocated once here
+        sort(arr, aux, 0, arr.length - 1);
     }
 
-    private static void sort(int[] arr, int left, int right) {
-        if (left >= right) { // Base case if only 1 element
+    private static void sort(int[] arr, int[] aux, int left, int right) {
+        if (left >= right) {
             return;
         }
 
-        // Overflow-safe midpoint calculation
-        int mid = left + ((right - left) >>> 1); // right bitwise shift right by 1 = /2
+        int mid = left + ((right - left) >>> 1);
 
-        sort(arr, left, mid);
-        sort(arr, mid + 1, right);
+        sort(arr, aux, left, mid);
+        sort(arr, aux, mid + 1, right);
 
-        // Skip the merge if the two halves are already in ascending order
         if (arr[mid] <= arr[mid + 1]) {
             return;
         }
 
-        merge(arr, left, mid, right);
+        merge(arr, aux, left, mid, right);
     }
 
-    private static void merge(int[] arr, int left, int mid, int right) {
-        int size = right-left+1;
-        
-        // Allocate the auxiliary array once to eliminate repeated heap allocations
-        int[] aux = new int[arr.length];
+    private static void merge(int[] arr, int[] aux, int left, int mid, int right) {
+        int size = right - left + 1;
+
         //* (sourceArray, sourceStartPos, destArray, destStartPos, numberOfElementsToCopy)
         System.arraycopy(arr, left, aux, 0, size);
 
@@ -49,7 +46,7 @@ public class MergeSort {
         int j = mid - left + 1;
 
         for (int k = left; k <= right; k++) {
-            if (j >= size || (i <= mid - left && aux[i] <= aux[j])){
+            if (j >= size || (i <= mid - left && aux[i] <= aux[j])) {
                 arr[k] = aux[i++];
             } else {
                 arr[k] = aux[j++];
